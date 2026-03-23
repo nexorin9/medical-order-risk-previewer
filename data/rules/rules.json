@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "category": "all",
+  "description": "聚合医保拒付规则库",
+  "rules": [
+    {
+      "id": "drug_001",
+      "name": "抗生素使用限制-无指征使用",
+      "type": "condition_based",
+      "category": "drugs",
+      "ruleCode": "ANTIBIOTIC_001",
+      "description": "抗生素使用需有明确细菌感染指征，单纯病毒性感冒不得使用抗生素",
+      "violationType": "inappropriate_drug",
+      "riskLevel": "high",
+      "applicableTo": ["medication"],
+      "condition": {
+        "requires": {
+          "labTests": ["blood_count", "crp", "procalcitonin"],
+          "documentation": ["infection_diagnosis", "bacteria_type"]
+        },
+        "notAllowedIf": {
+          "diagnosis": ["common_cold", "viral_fever", "viral_upper_respiratory_infection"]
+        }
+      },
+      "explanation": "患者诊断为普通感冒/病毒性发热，无细菌感染证据（如白细胞、CRP、PCT正常），抗生素使用无指征",
+      "suggestion": "建议停用抗生素，仅给予对症治疗；如需使用，必须记录细菌感染证据或细菌培养结果",
+      "references": [
+        "国家抗菌药物临床应用指导原则",
+        "抗菌药物临床应用管理办法"
+      ]
+    }
+  ]
+}

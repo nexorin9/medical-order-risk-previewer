@@ -1,0 +1,168 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "description": "常见检查项目价格库",
+  "currency": "CNY",
+  "items": [
+    {
+      "itemCode": "IME001",
+      "itemName": "血常规检查",
+      "category": "lab",
+      "minPrice": 20.0,
+      "maxPrice": 40.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME002",
+      "itemName": "尿常规检查",
+      "category": "lab",
+      "minPrice": 15.0,
+      "maxPrice": 30.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME003",
+      "itemName": "肝功能检查",
+      "category": "lab",
+      "minPrice": 50.0,
+      "maxPrice": 80.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME004",
+      "itemName": "肾功能检查",
+      "category": "lab",
+      "minPrice": 50.0,
+      "maxPrice": 80.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME005",
+      "itemName": "血脂检查",
+      "category": "lab",
+      "minPrice": 60.0,
+      "maxPrice": 100.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME006",
+      "itemName": "血糖检查",
+      "category": "lab",
+      "minPrice": 10.0,
+      "maxPrice": 25.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME007",
+      "itemName": "心电图检查",
+      "category": "diagnostic",
+      "minPrice": 30.0,
+      "maxPrice": 60.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME008",
+      "itemName": "胸部X光检查",
+      "category": "imaging",
+      "minPrice": 80.0,
+      "maxPrice": 150.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME009",
+      "itemName": "腹部B超",
+      "category": "imaging",
+      "minPrice": 100.0,
+      "maxPrice": 180.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME010",
+      "itemName": "CT平扫",
+      "category": "imaging",
+      "minPrice": 300.0,
+      "maxPrice": 500.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME011",
+      "itemName": "CT增强",
+      "category": "imaging",
+      "minPrice": 600.0,
+      "maxPrice": 1000.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME012",
+      "itemName": "MRI平扫",
+      "category": "imaging",
+      "minPrice": 500.0,
+      "maxPrice": 900.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME013",
+      "itemName": "胃镜检查",
+      "category": "endoscopy",
+      "minPrice": 200.0,
+      "maxPrice": 400.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME014",
+      "itemName": "肠镜检查",
+      "category": "endoscopy",
+      "minPrice": 300.0,
+      "maxPrice": 600.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME015",
+      "itemName": "甲状腺功能检查",
+      "category": "lab",
+      "minPrice": 150.0,
+      "maxPrice": 300.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME016",
+      "itemName": "肿瘤标志物筛查",
+      "category": "lab",
+      "minPrice": 400.0,
+      "maxPrice": 800.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME017",
+      "itemName": "骨密度检查",
+      "category": "diagnostic",
+      "minPrice": 120.0,
+      "maxPrice": 200.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME018",
+      "itemName": "肺功能检查",
+      "category": "diagnostic",
+      "minPrice": 80.0,
+      "maxPrice": 150.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME019",
+      "itemName": "动态心电图",
+      "category": "diagnostic",
+      "minPrice": 150.0,
+      "maxPrice": 280.0,
+      "unit": "次"
+    },
+    {
+      "itemCode": "IME020",
+      "itemName": "动态血压监测",
+      "category": "diagnostic",
+      "minPrice": 100.0,
+      "maxPrice": 200.0,
+      "unit": "次"
+    }
+  ]
+}

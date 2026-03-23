@@ -1,0 +1,143 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "description": "常见药品价格库",
+  "currency": "CNY",
+  "items": [
+    {
+      "itemCode": "J01CA01",
+      "itemName": "阿莫西林胶囊",
+      "specification": "0.25g*24粒",
+      " unit": "盒",
+      "minPrice": 15.0,
+      "maxPrice": 35.0,
+      "category": " antibiotics "
+    },
+    {
+      "itemCode": "R03DA01",
+      "itemName": "布地奈德吸入剂",
+      "specification": "100ug*200揿",
+      " unit": "支",
+      "minPrice": 80.0,
+      "maxPrice": 120.0,
+      "category": " respiratory "
+    },
+    {
+      "itemCode": "N06AA02",
+      "itemName": "舍曲林片",
+      "specification": "50mg*14片",
+      " unit": "盒",
+      "minPrice": 25.0,
+      "maxPrice": 45.0,
+      "category": " psychiatric "
+    },
+    {
+      "itemCode": "C09AA01",
+      "itemName": "依那普利片",
+      "specification": "5mg*20片",
+      " unit": "盒",
+      "minPrice": 10.0,
+      "maxPrice": 20.0,
+      "category": " cardiovascular "
+    },
+    {
+      "itemCode": "A10BA02",
+      "itemName": "二甲双胍片",
+      "specification": "0.5g*30片",
+      " unit": "盒",
+      "minPrice": 12.0,
+      "maxPrice": 25.0,
+      "category": " endocrine "
+    },
+    {
+      "itemCode": "J01MA01",
+      "itemName": "左氧氟沙星片",
+      "specification": "0.5g*6片",
+      " unit": "盒",
+      "minPrice": 20.0,
+      "maxPrice": 40.0,
+      "category": " antibiotics "
+    },
+    {
+      "itemCode": "B01AC06",
+      "itemName": "阿司匹林肠溶片",
+      "specification": "100mg*100片",
+      " unit": "瓶",
+      "minPrice": 8.0,
+      "maxPrice": 18.0,
+      "category": " cardiovascular "
+    },
+    {
+      "itemCode": "C07AB04",
+      "itemName": "美托洛尔缓释片",
+      "specification": "47.5mg*30片",
+      " unit": "盒",
+      "minPrice": 22.0,
+      "maxPrice": 42.0,
+      "category": " cardiovascular "
+    },
+    {
+      "itemCode": "A03FA01",
+      "itemName": "奥美拉唑肠溶胶囊",
+      "specification": "20mg*14粒",
+      " unit": "盒",
+      "minPrice": 18.0,
+      "maxPrice": 38.0,
+      "category": " digestive "
+    },
+    {
+      "itemCode": "J06BB02",
+      "itemName": "人免疫球蛋白",
+      "specification": "100mg:10ml",
+      " unit": "支",
+      "minPrice": 200.0,
+      "maxPrice": 350.0,
+      "category": " immune "
+    },
+    {
+      "itemCode": "B02BX01",
+      "itemName": "血塞通注射液",
+      "specification": "200mg:5ml*10支",
+      " unit": "盒",
+      "minPrice": 60.0,
+      "maxPrice": 100.0,
+      "category": " cardiovascular "
+    },
+    {
+      "itemCode": "N02BE01",
+      "itemName": "对乙酰氨基酚片",
+      "specification": "0.5g*20片",
+      " unit": "盒",
+      "minPrice": 5.0,
+      "maxPrice": 15.0,
+      "category": " analgesic "
+    },
+    {
+      "itemCode": "R06AD01",
+      "itemName": "氯雷他定片",
+      "specification": "10mg*6片",
+      " unit": "盒",
+      "minPrice": 12.0,
+      "maxPrice": 28.0,
+      "category": " allergic "
+    },
+    {
+      "itemCode": "A02AB01",
+      "itemName": "雷贝拉唑钠片",
+      "specification": "10mg*7片",
+      " unit": "盒",
+      "minPrice": 25.0,
+      "maxPrice": 45.0,
+      "category": " digestive "
+    },
+    {
+      "itemCode": "C03AA01",
+      "itemName": "呋塞米片",
+      "specification": "20mg*20片",
+      " unit": "盒",
+      "minPrice": 6.0,
+      "maxPrice": 16.0,
+      "category": " cardiovascular "
+    }
+  ]
+}

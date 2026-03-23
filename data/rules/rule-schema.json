@@ -1,0 +1,245 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://medical-order-risk-previewer.com/schemas/rule-schema.json",
+  "title": "医保拒付规则 Schema",
+  "description": "定义医保拒付规则的数据结构和验证规则",
+  "type": "object",
+  "required": ["version", "lastUpdated", "category", "description", "rules"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "规则库版本号，格式：x.y.z"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date",
+      "description": "规则库最后更新日期，格式：YYYY-MM-DD"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["drugs", "checks", "materials", "general"],
+      "description": "规则类别"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "规则库描述"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/rule"
+      },
+      "minItems": 1,
+      "description": "规则列表"
+    }
+  },
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "category",
+        "ruleCode",
+        "description",
+        "violationType",
+        "riskLevel",
+        "applicableTo",
+        "condition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(drug|check|material|general)_\\d+$",
+          "description": "规则唯一标识符"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "规则名称"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "condition_based",
+            "procedure_based",
+            "requirement_based",
+            "indication_based",
+            "frequency_based",
+            "limit_based",
+            "coverage_based",
+            "consistency_based",
+            "coding_based",
+            "documentation_based",
+            "safety_based",
+            "level_based",
+            "billing_based",
+            "credential_based",
+            "combination_based",
+            "quantity_based"
+          ],
+          "description": "规则类型"
+        },
+        "category": {
+          "type": "string",
+          "description": "规则子分类"
+        },
+        "ruleCode": {
+          "type": "string",
+          "pattern": "^[A-Z_]+_\\d+$",
+          "description": "规则代码"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "description": "规则详细描述"
+        },
+        "violationType": {
+          "type": "string",
+          "enum": [
+            "indication_violation",
+            "approval_violation",
+            "safety_violation",
+            "divergence_violation",
+            "level_violation",
+            "frequency_violation",
+            "limit_violation",
+            "coverage_issue",
+            "consistency_violation",
+            "coding_violation",
+            "documentation_violation",
+            "procedure_violation",
+            "billing_violation",
+            "credential_violation",
+            "combination_violation",
+            "quantity_violation",
+            "rationality_issue",
+            "irrational_use",
+            "prophylactic_misuse",
+            "level_violation"
+          ],
+          "description": "违规类型"
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "拒付风险等级：low(0-30), medium(31-60), high(61-100)"
+        },
+        "applicableTo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "适用医嘱类型列表"
+        },
+        "condition": {
+          "type": "object",
+          "description": "规则条件定义",
+          "properties": {
+            "requires": {
+              "type": "object",
+              "description": "必须满足的条件"
+            },
+            "notAllowedIf": {
+              "type": "object",
+              "description": "不允许的情况"
+            },
+            "allowedProcedures": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "允许的手术/操作列表"
+            },
+            "maxDays": {
+              "type": "object",
+              "description": "最大天数限制"
+            },
+            "timing": {
+              "type": "object",
+              "description": "时间要求"
+            },
+            "maxCount": {
+              "type": "object",
+              "description": "最大数量限制"
+            },
+            "minDays": {
+              "type": "integer",
+              "description": "最小间隔天数"
+            },
+            "annualLimit": {
+              "type": "object",
+              "description": "年度限制"
+            },
+            "requiredFields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "必需字段列表"
+            },
+            "_threshold": {
+              "type": "object",
+              "description": "阈值条件"
+            },
+            "label": {
+              "type": "string",
+              "description": "标签要求"
+            },
+            "approvedIndications": {
+              "type": "string",
+              "description": "批准的适应症"
+            },
+            "forbiddenActions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "禁止的操作"
+            },
+            "forbidden": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "禁止的行为"
+            },
+            "allowed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "允许的行为"
+            }
+          }
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 20,
+          "description": "拒付原因解释"
+        },
+        "suggestion": {
+          "type": "string",
+          "minLength": 20,
+          "description": "改进建议"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "参考依据"
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "description": "规则条件定义"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "description": "常见耗材价格库",
+  "currency": "CNY",
+  "items": [
+    {
+      "itemCode": "MAT001",
+      "itemName": "一次性注射器",
+      "specification": "5ml",
+      "category": "disposable",
+      "minPrice": 1.5,
+      "maxPrice": 3.5,
+      "unit": "支"
+    },
+    {
+      "itemCode": "MAT002",
+      "itemName": "一次性输液器",
+      "specification": "标准型",
+      "category": "disposable",
+      "minPrice": 5.0,
+      "maxPrice": 12.0,
+      "unit": "条"
+    },
+    {
+      "itemCode": "MAT003",
+      "itemName": "医用防护口罩",
+      "specification": "KN95",
+      "category": "protective",
+      "minPrice": 5.0,
+      "maxPrice": 15.0,
+      "unit": "个"
+    },
+    {
+      "itemCode": "MAT004",
+      "itemName": "外科手套",
+      "specification": "L码",
+      "category": "protective",
+      "minPrice": 3.0,
+      "maxPrice": 8.0,
+      "unit": "只"
+    },
+    {
+      "itemCode": "MAT005",
+      "itemName": "碘伏消毒液",
+      "specification": "50ml",
+      "category": "disinfectant",
+      "minPrice": 8.0,
+      "maxPrice": 18.0,
+      "unit": "瓶"
+    },
+    {
+      "itemCode": "MAT006",
+      "itemName": "一次性引流袋",
+      "specification": "600ml",
+      "category": "disposable",
+      "minPrice": 15.0,
+      "maxPrice": 30.0,
+      "unit": "个"
+    },
+    {
+      "itemCode": "MAT007",
+      "itemName": "血糖试纸",
+      "specification": "50条/盒",
+      "category": "diagnostic",
+      "minPrice": 80.0,
+      "maxPrice": 150.0,
+      "unit": "盒"
+    },
+    {
+      "itemCode": "MAT008",
+      "itemName": "胰岛素注射针头",
+      "specification": "4mm*32",
+      "category": "disposable",
+      "minPrice": 20.0,
+      "maxPrice": 40.0,
+      "unit": "盒"
+    },
+    {
+      "itemCode": "MAT009",
+      "itemName": "伤口敷料",
+      "specification": "10cm*10cm",
+      "category": "wound-care",
+      "minPrice": 3.0,
+      "maxPrice": 8.0,
+      "unit": "片"
+    },
+    {
+      "itemCode": "MAT010",
+      "itemName": "一次性尿袋",
+      "specification": "1000ml",
+      "category": "disposable",
+      "minPrice": 12.0,
+      "maxPrice": 25.0,
+      "unit": "个"
+    },
+    {
+      "itemCode": "MAT011",
+      "itemName": "高值耗材-心脏支架",
+      "specification": "药物洗脱",
+      "category": "high-value",
+      "minPrice": 15000.0,
+      "maxPrice": 25000.0,
+      "unit": "个"
+    },
+    {
+      "itemCode": "MAT012",
+      "itemName": "高值耗材-人工关节",
+      "specification": "膝关节",
+      "category": "high-value",
+      "minPrice": 20000.0,
+      "maxPrice": 40000.0,
+      "unit": "个"
+    },
+    {
+      "itemCode": "MAT013",
+      "itemName": "高值耗材-吻合器",
+      "specification": "一次性臀钉",
+      "category": "high-value",
+      "minPrice": 800.0,
+      "maxPrice": 1500.0,
+      "unit": "个"
+    },
+    {
+      "itemCode": "MAT014",
+      "itemName": "导尿管",
+      "specification": "16Fr",
+      "category": "disposable",
+      "minPrice": 18.0,
+      "maxPrice": 35.0,
+      "unit": "条"
+    },
+    {
+      "itemCode": "MAT015",
+      "itemName": "中心静脉导管",
+      "specification": "双腔",
+      "category": "high-value",
+      "minPrice": 300.0,
+      "maxPrice": 600.0,
+      "unit": "条"
+    }
+  ]
+}

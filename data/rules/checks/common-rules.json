@@ -1,0 +1,222 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "category": "checks",
+  "description": "常见检查项目拒付规则库",
+  "rules": [
+    {
+      "id": "check_001",
+      "name": "检查指征不明确",
+      "type": "indication_based",
+      "category": "diagnostic",
+      "ruleCode": "CHECK_001",
+      "description": "影像学检查（CT、MRI、PET-CT等）需有明确临床指征，不得作为体检项目",
+      "violationType": "indication_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["ct", "mri", "pet_ct", "ultrasound", "radiation"],
+      "condition": {
+        "requires": {
+          "documentation": ["symptoms", "physical_findings", "differential_diagnosis"],
+          "appropriateFor": ["acute_symptoms", "trauma", "suspicious_mass"]
+        },
+        "notAllowedIf": {
+          "indication": ["routine_physical", "health_care", "pre employment"],
+          "priority": "elective"
+        }
+      },
+      "explanation": "患者无相关症状或体征，检查指征不明确，可能属于体检或健康保健范畴",
+      "suggestion": "必须在病历中记录检查指征，包括症状、体征或鉴别诊断需要",
+      "references": [
+        "医保医疗服务项目规范",
+        "临床诊疗规范-影像学检查"
+      ]
+    },
+    {
+      "id": "check_002",
+      "name": "影像学检查重复检查",
+      "type": "frequency_based",
+      "category": "diagnostic",
+      "ruleCode": "CHECK_002",
+      "description": "同一检查项目在短期内重复检查需有正当理由，不得无指征重复",
+      "violationType": "frequency_violation",
+      "riskLevel": "low",
+      "applicableTo": ["ct", "mri", "ultrasound", "x_ray", "bone_density"],
+      "condition": {
+        "maxFrequency": {
+          "sameProject": {
+            "days": 30,
+            "exception": ["病情变化", "治疗评估", "手术前评估"]
+          }
+        },
+        "requires": {
+          "justification": "clinical_change"
+        }
+      },
+      "explanation": "患者30天内已进行同类检查，再次检查无病情变化或治疗评估指征",
+      "suggestion": "如为复查，必须记录复查原因（如症状变化、治疗效果评估）；如旧检查仍有效，无需重复",
+      "references": [
+        "医保检查项目重复使用规范",
+        "临床诊疗规范-检查重复性"
+      ]
+    },
+    {
+      "id": "check_003",
+      "name": "大型设备检查无障碍指征",
+      "type": " indication_based",
+      "category": "diagnostic",
+      "ruleCode": "CHECK_003",
+      "description": "MRI、CT等大型设备检查需有相应症状指征，无症状者不得滥用",
+      "violationType": "indication_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["mri", "ct", "pet", "linear_accelerator"],
+      "condition": {
+        "symptomRequired": {
+          "mri": ["pain", "neurological_deficit", "trauma", "suspicious_mass"],
+          "ct": ["acute_symptoms", "trauma", "acute_abdomen", "stroke_symptoms"]
+        },
+        "notAllowedIf": {
+          "symptoms": ["none", "history_only"],
+          "purpose": ["screening", "routine"]
+        }
+      },
+      "explanation": "患者无相应症状，如无头痛/偏瘫/外伤史而行头颅MRI/CT",
+      "suggestion": "必须记录明确的症状或体征作为检查指征",
+      "references": [
+        "大型医用设备配置许可证管理办法",
+        "医保大型设备检查规范"
+      ]
+    },
+    {
+      "id": "check_004",
+      "name": "检验项目重复检查",
+      "type": "frequency_based",
+      "category": "laboratory",
+      "ruleCode": "CHECK_004",
+      "description": "常规检验项目（如血常规、肝功能）重复检查需有正当理由",
+      "violationType": "frequency_violation",
+      "riskLevel": "low",
+      "applicableTo": ["blood_test", "liver_function", "kidney_function", "urine_analysis"],
+      "condition": {
+        "maxFrequency": {
+          "sameProject": {
+            "days": 7,
+            "exception": ["病情变化", "治疗监测", "急性期"]
+          },
+          "chronic_disease": {
+            "days": 30,
+            "forMonitoring": true
+          }
+        }
+      },
+      "explanation": "患者7天内已进行同类检验，再次检查无病情变化或治疗监测指征",
+      "suggestion": "如为监测，必须记录监测原因；如病情稳定，减少重复检查",
+      "references": [
+        "医保检验项目重复使用规范",
+        "临床检验规范"
+      ]
+    },
+    {
+      "id": "check_005",
+      "name": "特检项目无适应症",
+      "type": "indication_based",
+      "category": "special_test",
+      "ruleCode": "CHECK_005",
+      "description": "基因检测、肿瘤标志物筛查等特检项目需有明确临床适应症",
+      "violationType": "indication_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["gene_test", "tumor_markers", "whole_exome", "whole_genome"],
+      "condition": {
+        "allowedIndications": [
+          "已确诊癌症-治疗决策",
+          "家族遗传史-风险评估",
+          "不明原因发热-诊断",
+          "药物基因组学-用药指导"
+        ],
+        "notAllowedIf": {
+          "indication": ["routine_screening", "health_care", "pre employment"]
+        }
+      },
+      "explanation": "患者无明确的基因检测或肿瘤标志物检查指征，可能属于体检范畴",
+      "suggestion": "必须记录具体的临床指征，如已确诊疾病、家族史或治疗决策需要",
+      "references": [
+        "医技检查项目临床应用管理规范",
+        "医保特检项目管理规定"
+      ]
+    },
+    {
+      "id": "check_006",
+      "name": "检查项目与诊断不符",
+      "type": "consistency_based",
+      "category": "diagnostic",
+      "ruleCode": "CHECK_006",
+      "description": "检查项目应与初步诊断相关，不得进行与诊断无关的全面检查",
+      "violationType": "consistency_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["all_imaging", "all_labs"],
+      "condition": {
+        "requires": {
+          "relatedTo": "initial_diagnosis",
+          "purpose": ["confirm", "rule_out", "staging", "treatment_planning"]
+        },
+        "notAllowedIf": {
+          "pattern": "fishing_expedition"
+        }
+      },
+      "explanation": "患者诊断明确（如感冒），却进行大量与诊断无关的全身检查",
+      "suggestion": "检查项目应针对疑似诊断进行选择，避免无目的的全面检查",
+      "references": [
+        "医保检查合理性审核规范",
+        "临床诊疗规范-检查选择"
+      ]
+    },
+    {
+      "id": "check_007",
+      "name": "检查项目超频率限制",
+      "type": "frequency_based",
+      "category": "diagnostic",
+      "ruleCode": "CHECK_007",
+      "description": "某些检查项目有频率限制（如PET-CT每年限1-2次），超频需审批",
+      "violationType": "frequency_violation",
+      "riskLevel": "high",
+      "applicableTo": ["pet_ct", "bone_scan", "echocardiography", "angiography"],
+      "condition": {
+        "annualLimit": {
+          "pet_ct": 2,
+          "bone_scan": 4,
+          "echocardiography": 2,
+          "angiography": 1
+        },
+        "requires": {
+          "approval": "medical_director"
+        }
+      },
+      "explanation": "患者年度内已达到检查频率上限，再次检查未获医疗负责人批准",
+      "suggestion": "超频检查需提前申请并获得医疗负责人批准，记录在案",
+      "references": [
+        "医保高频检查项目管理",
+        "大型检查项目频率控制"
+      ]
+    },
+    {
+      "id": "check_008",
+      "name": "二级医院超范围开展三级手术相关检查",
+      "type": "level_based",
+      "category": "procedure",
+      "ruleCode": "CHECK_008",
+      "description": "二级医院开展三级手术相关检查需备案，否则不予支付",
+      "violationType": "level_violation",
+      "riskLevel": "high",
+      "applicableTo": ["surgery_related_exams"],
+      "condition": {
+        "requiredLevel": ["三级医院", "二级甲等备案"],
+        "applicableProcedures": ["手术_三级", "手术_四级"]
+      },
+      "explanation": "二级医院开展三级手术前检查，但未按规定进行备案",
+      "suggestion": "二级医院开展三级手术相关检查需提前向医保部门备案",
+      "references": [
+        "医疗机构级别管理规定",
+        "医保医疗服务级别规范"
+      ]
+    }
+  ]
+}

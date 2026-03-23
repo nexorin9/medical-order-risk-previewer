@@ -1,0 +1,241 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "category": "general",
+  "description": "通用医保规则库",
+  "rules": [
+    {
+      "id": "general_001",
+      "name": "医保目录匹配",
+      "type": "coverage_based",
+      "category": "coverage",
+      "ruleCode": "GENERAL_001",
+      "description": "医嘱项目必须在医保目录内，自费项目需患者知情同意",
+      "violationType": "coverage_issue",
+      "riskLevel": "medium",
+      "applicableTo": ["all"],
+      "condition": {
+        "coverageStatus": ["covered", "conditional_covered"],
+        "requires": {
+          "consent": "for_non_covered"
+        }
+      },
+      "explanation": "医嘱项目不在医保目录内，且无患者签字同意书",
+      "suggestion": "使用医保目录外项目必须取得患者签字同意",
+      "references": [
+        "医保药品目录",
+        "医保医疗服务项目目录"
+      ]
+    },
+    {
+      "id": "general_002",
+      "name": "医保结算multipart匹配",
+      "type": "consistency_based",
+      "category": "billing",
+      "ruleCode": "GENERAL_002",
+      "description": "医保结算单信息必须与医嘱、病历一致",
+      "violationType": "consistency_violation",
+      "riskLevel": "high",
+      "applicableTo": ["billing"],
+      "condition": {
+        "requires": {
+          "consistency": ["order", "medical_record", "invoice"]
+        },
+        "fields": ["patient_id", "diagnosis", "items", "quantities", "prices"]
+      },
+      "explanation": "医保结算单信息与医嘱或病历记录不一致",
+      "suggestion": "确保医保结算单、医嘱、病历三者信息完全一致",
+      "references": [
+        "医保结算管理规范",
+        "医保信息技术规范"
+      ]
+    },
+    {
+      "id": "general_003",
+      "name": "自付比例异常",
+      "type": "calculation_based",
+      "category": "billing",
+      "ruleCode": "GENERAL_003",
+      "description": "自付比例计算必须符合医保规定，不得随意调整",
+      "violationType": "calculation_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["billing"],
+      "condition": {
+        "requires": {
+          "calculation": "standard_rate",
+          "breakdown": "self_pay_ratio"
+        },
+        "forbiddenActions": ["illegal_reduction", "unauthorized_exemption"]
+      },
+      "explanation": "自付比例计算不符合医保规定，或未经审批减免自付部分",
+      "suggestion": "严格按照医保规定的自付比例计算费用",
+      "references": [
+        "医保付费标准",
+        "医保结算规范"
+      ]
+    },
+    {
+      "id": "general_004",
+      "name": "超限额结算",
+      "type": "limit_based",
+      "category": "billing",
+      "ruleCode": "GENERAL_004",
+      "description": "单次就诊或单病种费用不得超医保限额",
+      "violationType": "limit_violation",
+      "riskLevel": "high",
+      "applicableTo": ["billing"],
+      "condition": {
+        "limits": {
+          "single_visit": "registry_setting",
+          "single_disease": "drg_dip_limit"
+        }
+      },
+      "explanation": "费用超出医保规定的单次就诊或单病种限额",
+      "suggestion": "控制费用在限额内，超限额部分需患者自付并签字同意",
+      "references": [
+        "医保费用限额管理",
+        "DRG/DIP付费办法"
+      ]
+    },
+    {
+      "id": "general_005",
+      "name": "医保编码错误",
+      "type": "coding_based",
+      "category": "coding",
+      "ruleCode": "GENERAL_005",
+      "description": "医保项目编码、诊断编码、手术编码必须准确",
+      "violationType": "coding_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["all"],
+      "condition": {
+        "requires": {
+          "codingStandard": ["icd_10", "medical_insurance_code"],
+          "accuracy": "match_clinical"
+        }
+      },
+      "explanation": "医保编码与临床记录不匹配，或编码错误导致错误结算",
+      "suggestion": "准确使用医保编码，确保与临床记录一致",
+      "references": [
+        "医保编码使用规范",
+        "ICD-10临床版使用指南"
+      ]
+    },
+    {
+      "id": "general_006",
+      "name": "诊断编码与医嘱不符",
+      "type": "consistency_based",
+      "category": "consistency",
+      "ruleCode": "GENERAL_006",
+      "description": "诊断编码必须与医嘱项目匹配",
+      "violationType": "consistency_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["all"],
+      "condition": {
+        "requires": {
+          "matching": ["diagnosis_code", "treatment_items"]
+        }
+      },
+      "explanation": "医嘱项目与诊断编码不匹配，如诊断为感冒却开具癌症治疗项目",
+      "suggestion": "确保医嘱项目与诊断编码具有临床关联性",
+      "references": [
+        "医保编码使用规范",
+        "医保不合理结算识别指南"
+      ]
+    },
+    {
+      "id": "general_007",
+      "name": "重复收费",
+      "type": "billing_based",
+      "category": "billing",
+      "ruleCode": "GENERAL_007",
+      "description": "同一项目不得重复收费，医保禁止的组合项目不得拆分收费",
+      "violationType": "billing_violation",
+      "riskLevel": "high",
+      "applicableTo": ["billing"],
+      "condition": {
+        "forbidden": ["duplicate_charge", "prohibited_combination"],
+        "allowed": ["separate_sites", "different_sessions"]
+      },
+      "explanation": "同一医疗服务项目重复收费，或拆分收取禁止组合项目",
+      "suggestion": "遵守医保收费规定，不得重复或拆分收费",
+      "references": [
+        "医保医疗服务价格规范",
+        "医保收费管理规定"
+      ]
+    },
+    {
+      "id": "general_008",
+      "name": "无资质人员操作",
+      "type": "credential_based",
+      "category": "credential",
+      "ruleCode": "GENERAL_008",
+      "description": "医疗操作必须由具备相应资质的医务人员执行",
+      "violationType": "credential_violation",
+      "riskLevel": "high",
+      "applicableTo": ["procedure"],
+      "condition": {
+        "requires": {
+          "license": "valid_practice_certificate",
+          "scope": "within_scope"
+        }
+      },
+      "explanation": "操作由无资质人员执行，或超出执业范围",
+      "suggestion": "确保所有操作由具备相应资质的医务人员执行",
+      "references": [
+        "执业医师法",
+        "医保医疗服务人员管理规定"
+      ]
+    },
+    {
+      "id": "general_009",
+      "name": "病历缺失导致无法审核",
+      "type": "documentation_based",
+      "category": "documentation",
+      "ruleCode": "GENERAL_009",
+      "description": "医保报销需有完整病历记录，缺项可能导致拒付",
+      "violationType": "documentation_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["all"],
+      "condition": {
+        "requiredFields": [
+          "chief_complaint",
+          "history_of_present_illness",
+          "physical_examination",
+          "diagnosis",
+          "treatment_plan",
+          "medical_order",
+          "operation_record",
+          "nursing_record"
+        ]
+      },
+      "explanation": "病历缺失关键内容，无法进行医保审核",
+      "suggestion": "确保病历完整，满足医保审核要求",
+      "references": [
+        "病历书写基本规范",
+        "医保病历管理要求"
+      ]
+    },
+    {
+      "id": "general_010",
+      "name": "超范围执业",
+      "type": "credential_based",
+      "category": "credential",
+      "ruleCode": "GENERAL_010",
+      "description": "医务人员执业范围必须与所从事医疗服务一致",
+      "violationType": "credential_violation",
+      "riskLevel": "high",
+      "applicableTo": ["all"],
+      "condition": {
+        "requires": {
+          "scope": "practice_certificate"
+        }
+      },
+      "explanation": "医务人员执业范围与所服务项目不匹配",
+      "suggestion": "确保医务人员执业范围与服务项目一致",
+      "references": [
+        "执业医师法",
+        "医保医疗服务规范"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "category": "materials",
+  "description": "高值耗材和医用耗材使用规范规则库",
+  "rules": [
+    {
+      "id": "material_001",
+      "name": "高值耗材使用审批流程",
+      "type": "procedure_based",
+      "category": "high_value",
+      "ruleCode": "MATERIAL_001",
+      "description": "高值耗材（如支架、人工关节、心脏瓣膜）使用前需完成审批流程",
+      "violationType": "approval_violation",
+      "riskLevel": "high",
+      "applicableTo": ["implants", "stents", "orthopedic_implants", "cardiac_devices"],
+      "condition": {
+        "requires": {
+          "approval": ["medical_department", "healthcare_administration"],
+          "documentation": ["patient_consent", "medical_necessity"]
+        },
+        "_threshold": {
+          "price": 5000
+        }
+      },
+      "explanation": "使用价格超过5000元的高值耗材，但未完成医保审批流程",
+      "suggestion": "必须提前完成医保高值耗材使用审批，保留审批文件备查",
+      "references": [
+        "医保高值耗材管理规定",
+        "医疗机构耗材管理办法"
+      ]
+    },
+    {
+      "id": "material_002",
+      "name": "一次性耗材重复使用",
+      "type": "safety_based",
+      "category": "safety",
+      "ruleCode": "MATERIAL_002",
+      "description": "一次性耗材（注射器、导管、手术器械）严禁重复使用",
+      "violationType": "safety_violation",
+      "riskLevel": "high",
+      "applicableTo": ["single_use", "disposable"],
+      "condition": {
+        "label": "一次性使用",
+        "notAllowed": ["reuse", "reprocessing", "resterilization"]
+      },
+      "explanation": "使用标注'一次性使用'的耗材，但存在重复使用痕迹或记录",
+      "suggestion": "严禁重复使用一次性耗材，确保患者安全",
+      "references": [
+        "医疗器械使用质量监督管理办法",
+        "医保医疗服务安全规范"
+      ]
+    },
+    {
+      "id": "material_003",
+      "name": "耗材使用与适应症不符",
+      "type": "indication_based",
+      "category": "rationality",
+      "ruleCode": "MATERIAL_003",
+      "description": "耗材使用必须符合产品说明书适应症，不得超范围使用",
+      "violationType": "indication_violation",
+      "riskLevel": "high",
+      "applicableTo": ["all_consumables", "implants", "devices"],
+      "condition": {
+        "requires": {
+          "approvedIndications": "product_manual",
+          "appropriateFor": "patient_condition"
+        },
+        "notAllowed": ["off_label_use", "experimental_use"]
+      },
+      "explanation": "耗材使用超出说明书适应症范围，且无充分临床证据支持",
+      "suggestion": "如需超范围使用，必须取得患者知情同意并记录充分临床依据",
+      "references": [
+        "医疗器械使用质量监督管理办法",
+        "医保耗材使用规范"
+      ]
+    },
+    {
+      "id": "material_004",
+      "name": "高值耗材使用记录不全",
+      "type": "documentation_based",
+      "category": "documentation",
+      "ruleCode": "MATERIAL_004",
+      "description": "高值耗材使用必须记录产品信息（品牌、规格、序列号）、患者信息",
+      "violationType": "documentation_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["high_value_consumables", "implants", "devices"],
+      "condition": {
+        "requiredFields": [
+          "brand",
+          "specification",
+          "serial_number",
+          "patient_id",
+          "surgeon",
+          "date"
+        ]
+      },
+      "explanation": "高值耗材使用记录缺少必要信息（如序列号、品牌规格）",
+      "suggestion": "完整记录耗材信息，确保可追溯性",
+      "references": [
+        "医疗器械追溯管理规定",
+        "医保耗材管理要求"
+      ]
+    },
+    {
+      "id": "material_005",
+      "name": "耗材与手术类型不符",
+      "type": "consistency_based",
+      "category": "consistency",
+      "ruleCode": "MATERIAL_005",
+      "description": "耗材类型应与手术类型相匹配，不得滥用高级别耗材",
+      "violationType": "consistency_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["surgical_consumables", "implants"],
+      "condition": {
+        "requires": {
+          "appropriateFor": "surgical_procedure",
+          "level": "needed"
+        },
+        "notAllowed": ["upgraded_use", "unnecessary_upgrade"]
+      },
+      "explanation": "普通手术使用高级别耗材，或耗材类型与手术方式不匹配",
+      "suggestion": "根据手术实际需要选择合适级别的耗材，避免过度使用",
+      "references": [
+        "医保耗材使用合理性审核",
+        "临床手术规范"
+      ]
+    },
+    {
+      "id": "material_006",
+      "name": "耗材库存管理不符",
+      "type": "inventory_based",
+      "category": "management",
+      "ruleCode": "MATERIAL_006",
+      "description": "耗材领用数量与实际使用数量应一致，不得虚报冒领",
+      "violationType": "inventory_violation",
+      "riskLevel": "high",
+      "applicableTo": ["all_consumables"],
+      "condition": {
+        "requires": {
+          "consistency": "usage_record",
+          "traceability": "patient_documentation"
+        }
+      },
+      "explanation": "耗材领用数量明显大于使用数量，存在虚报可能",
+      "suggestion": "完善耗材领用和使用登记，确保账实相符",
+      "references": [
+        "医疗机构耗材管理办法",
+        "医保基金管理条例"
+      ]
+    },
+    {
+      "id": "material_007",
+      "name": "进口耗材无批准文号",
+      "type": "compliance_based",
+      "category": "compliance",
+      "ruleCode": "MATERIAL_007",
+      "description": "进口耗材必须有国家药监局批准文号",
+      "violationType": "compliance_violation",
+      "riskLevel": "high",
+      "applicableTo": ["imported_consumables"],
+      "condition": {
+        "requires": {
+          "approvalNumber": "nmpa_registered"
+        }
+      },
+      "explanation": "使用进口耗材，但缺乏国家药监局批准文号",
+      "suggestion": "确保所有进口耗材具备合法批准文号",
+      "references": [
+        "医疗器械监督管理条例",
+        "进口医疗器械管理规定"
+      ]
+    },
+    {
+      "id": "material_008",
+      "name": "耗材使用无医嘱",
+      "type": "procedure_based",
+      "category": "procedure",
+      "ruleCode": "MATERIAL_008",
+      "description": "耗材使用必须有医生医嘱，护士不得自行决定",
+      "violationType": "procedure_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["all_consumables"],
+      "condition": {
+        "requires": {
+          "医嘱": "signed_by_physician",
+          "documented": "order_set"
+        }
+      },
+      "explanation": "耗材使用无医生医嘱记录，或医嘱非主管医师签署",
+      "suggestion": "所有耗材使用必须有正式医嘱，确保医疗责任明确",
+      "references": [
+        "医疗机构医嘱管理办法",
+        "医保医疗安全规范"
+      ]
+    }
+  ]
+}

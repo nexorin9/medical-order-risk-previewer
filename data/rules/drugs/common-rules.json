@@ -1,0 +1,213 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-24",
+  "category": "drugs",
+  "description": "常见药品拒付规则库",
+  "rules": [
+    {
+      "id": "drug_001",
+      "name": "抗生素使用限制-无指征使用",
+      "type": "condition_based",
+      "category": "antibiotic",
+      "ruleCode": "ANTIBIOTIC_001",
+      "description": "抗生素使用需有明确细菌感染指征，单纯病毒性感冒不得使用抗生素",
+      "violationType": "irrational_use",
+      "riskLevel": "high",
+      "applicableTo": ["antibiotics"],
+      "condition": {
+        "requires": {
+          "labTests": ["blood_count", "crp", "procalcitonin"],
+          "documentation": ["infection_diagnosis", "bacteria_type"]
+        },
+        "notAllowedIf": {
+          "diagnosis": ["common_cold", "viral_fever", "viral_upper_respiratory_infection"]
+        }
+      },
+      "explanation": "患者诊断为普通感冒/病毒性发热，无细菌感染证据（如白细胞、CRP、PCT正常），抗生素使用无指征",
+      "suggestion": "建议停用抗生素，仅给予对症治疗；如需使用，必须记录细菌感染证据或细菌培养结果",
+      "references": [
+        "国家抗菌药物临床应用指导原则",
+        "抗菌药物临床应用管理办法"
+      ]
+    },
+    {
+      "id": "drug_002",
+      "name": "抗生素使用限制-预防性使用",
+      "type": "procedure_based",
+      "category": "antibiotic",
+      "ruleCode": "ANTIBIOTIC_002",
+      "description": "预防性使用抗生素仅限于特定手术类型和围手术期，其他情况不得预防性使用",
+      "violationType": "prophylactic_misuse",
+      "riskLevel": "medium",
+      "applicableTo": ["antibiotics"],
+      "condition": {
+        "allowedProcedures": [
+          "手术_Ⅰ类切口", "手术_Ⅱ类切口",
+          "剖宫产", "人工关节置换",
+          "心脏手术", "器官移植"
+        ],
+        "timing": {
+          "start": "手术前0.5-2小时",
+          "duration": "不超过24小时"
+        }
+      },
+      "explanation": "患者进行的手术/操作不属于医保规定的预防性用药范围，或预防用药时间超过24小时",
+      "suggestion": "如为清洁手术(Ⅰ类切口)，一般不需要预防用药；如必须使用，应记录明确原因并控制在24小时内",
+      "references": [
+        "抗菌药物临床应用指导原则-围手术期预防用药",
+        "医保医疗服务项目规范"
+      ]
+    },
+    {
+      "id": "drug_003",
+      "name": "微生物检测前提-特殊抗生素",
+      "type": "requirement_based",
+      "category": "antibiotic",
+      "ruleCode": "ANTIBIOTIC_003",
+      "description": "特殊使用级抗生素（如碳青霉烯类、多粘菌素）需有微生物检测证据",
+      "violationType": "level_violation",
+      "riskLevel": "high",
+      "applicableTo": ["special_use_antibiotics"],
+      "condition": {
+        "requires": {
+          "labTests": ["bacterial_culture", "sensitivity_test", "geneXpert", "molecular_detection"],
+          "priorTry": ["common_antibiotics"]
+        },
+        "documentation": ["infection_source", "drug_allergy", "liver_kidney_function"]
+      },
+      "explanation": "使用特殊使用级抗生素，但缺少微生物检测证据支持，或未尝试常规抗生素",
+      "suggestion": "必须送检微生物标本培养+药敏，根据药敏结果使用；如经验用药，必须记录充分理由",
+      "references": [
+        "国家抗菌药物分级管理目录",
+        "医保特殊使用级药物管理规定"
+      ]
+    },
+    {
+      "id": "drug_004",
+      "name": "中药注射剂使用限制",
+      "type": " indication_based",
+      "category": "tcm",
+      "ruleCode": "TCM_001",
+      "description": "中药注射剂仅限二级及以上医疗机构使用，且需有明确适应症",
+      "violationType": "indication_violation",
+      "riskLevel": "high",
+      "applicableTo": ["tcm_injection"],
+      "condition": {
+        "levelRestriction": ["secondary_hospital", "tertiary_hospital"],
+        "indication": ["severe_infection", "shock", "serious_allergy"],
+        "notAllowedIf": {
+          "setting": "outpatient",
+          "severity": "mild"
+        }
+      },
+      "explanation": "门诊或轻症患者使用中药注射剂，不符合医保使用限制",
+      "suggestion": "建议改用口服中药制剂；如必须使用注射剂，需住院并记录严重指征",
+      "references": [
+        "中药注射剂临床应用指导原则",
+        "医保药品目录-中药注射剂限制"
+      ]
+    },
+    {
+      "id": "drug_005",
+      "name": "营养补充剂使用限制",
+      "type": "indication_based",
+      "category": "supplement",
+      "ruleCode": "SUPPLEMENT_001",
+      "description": "营养补充剂（如白蛋白、丙球）需有明确缺乏指征，不得作为普通补充",
+      "violationType": "rationality_issue",
+      "riskLevel": "medium",
+      "applicableTo": ["nutritional_supplements", "protein_products", "immunoglobulin"],
+      "condition": {
+        "requires": {
+          "labTests": ["albumin_level", "prealbumin", "immunoglobulin_level"],
+          "lowThreshold": {
+            "albumin": 30,
+            "prealbumin": 10
+          }
+        },
+        "notAllowedIf": {
+          "diagnosis": ["routine_checkup", "health_care", "contrast_agent_reaction"]
+        }
+      },
+      "explanation": "患者检验指标正常，无营养不良或蛋白缺乏指征，使用营养补充剂无临床必要",
+      "suggestion": "查询患者近期检验报告，如指标正常则停用；如确实需要，必须记录具体指标值",
+      "references": [
+        "医保药品目录-营养补充剂说明",
+        "临床诊疗规范-营养支持"
+      ]
+    },
+    {
+      "id": "drug_006",
+      "name": "同一药品超量开药",
+      "type": "quantity_based",
+      "category": "GENERAL",
+      "ruleCode": "DRUG_006",
+      "description": "门诊处方一般不超过7日量，慢性病可 extend 至30日，不得超量开药",
+      "violationType": "quantity_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["all"],
+      "condition": {
+        "maxDays": {
+          "outpatient": 7,
+          "chronic_disease": 30,
+          "emergency": 3
+        }
+      },
+      "explanation": "门诊处方开药量超过7日量（非慢性病）或30日量（慢性病）",
+      "suggestion": "按医保规定，慢性病可延长至30日，需在病历中注明慢性病诊断",
+      "references": [
+        "处方管理办法",
+        "医保门诊用药规范"
+      ]
+    },
+    {
+      "id": "drug_007",
+      "name": "医保目录外药品无理由使用",
+      "type": "coverage_based",
+      "category": "coverage",
+      "ruleCode": "COVER_001",
+      "description": "使用医保目录外药品（自费药）需患者知情同意，并记录理由",
+      "violationType": "coverage_issue",
+      "riskLevel": "medium",
+      "applicableTo": ["non医保_drugs"],
+      "condition": {
+        "requires": {
+          "consent": "patient_signature",
+          "documentation": "reason_for_non医保_usage"
+        }
+      },
+      "explanation": "使用医保目录外药品，但病历中无患者知情同意书或未说明必要性",
+      "suggestion": "必须取得患者签字同意，并在病历中记录使用该自费药的临床必要性",
+      "references": [
+        "医疗机构医保管理办法",
+        "医保个人信息服务规定"
+      ]
+    },
+    {
+      "id": "drug_008",
+      "name": "抗菌药物联合使用超量",
+      "type": "combination_based",
+      "category": "antibiotic",
+      "ruleCode": "ANTIBIOTIC_008",
+      "description": "抗菌药物联合使用一般不超过2种，特殊情况下不超过3种，需有明确指征",
+      "violationType": "combination_violation",
+      "riskLevel": "medium",
+      "applicableTo": ["antibiotics"],
+      "condition": {
+        "maxCount": {
+          "common": 2,
+          "severe_infection": 3
+        },
+        "requires": {
+          "indication": ["synergy", "broad_spectrum", "polymicrobial"]
+        }
+      },
+      "explanation": "抗菌药物联合使用超过2种，但无明确联合用药指征（如重症感染、混合感染）",
+      "suggestion": "如为普通感染，建议减少至1-2种；如为重症，必须在病历中记录联合用药理由",
+      "references": [
+        "抗菌药物临床应用指导原则-联合用药",
+        "医保用药合理性审核规范"
+      ]
+    }
+  ]
+}

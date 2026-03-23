@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+/**
+ * CLI 入口脚本
+ */
+
+const { cli } = require('../dist/cli/index.js');
+
+// 运行 CLI
+cli.parse(process.argv);
